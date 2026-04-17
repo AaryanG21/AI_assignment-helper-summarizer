@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "AI Assignment Helper",
+  "version": "1.0.0",
+  "description": "Select text to get clear and simple explanations from AI, right from your context menu.",
+  "permissions": [
+    "contextMenus",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI Helper Dashboard"
+  }
+}

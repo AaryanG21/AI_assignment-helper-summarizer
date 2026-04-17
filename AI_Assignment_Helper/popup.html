@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Assignment Helper</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="header">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <h2>AI Assignment Helper</h2>
+  </div>
+
+  <div class="content">
+    <div id="welcome-state">
+      <p class="subtitle">Select text on any webpage and right-click "<span class="highlight">Ask AI</span>" to get instant explanations.</p>
+      
+      <div class="manual-input-section">
+        <label for="manual-prompt">Or ask a question directly:</label>
+        <textarea id="manual-prompt" placeholder="Type what you need help with..."></textarea>
+        <button id="ask-btn">Ask AI</button>
+      </div>
+    </div>
+
+    <div id="loading-state" class="hidden">
+      <div class="spinner"></div>
+      <p>Generating answer...</p>
+    </div>
+
+    <div id="result-state" class="hidden">
+      <div class="result-header">
+        <span class="badge">Latest Result</span>
+        <button id="clear-btn" title="Clear history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+        </button>
+      </div>
+      <div class="original-text" id="original-text"></div>
+      <div class="response-content" id="response-content"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
